@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 Neon Snake</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Press Start 2P', 'Courier New', monospace;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Scanline overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 0, 0, 0.08) 2px,
+                rgba(0, 0, 0, 0.08) 4px
+            );
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        #game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 640px;
+            max-width: 95vw;
+            padding: 10px 5px;
+            margin-bottom: 8px;
+        }
+
+        .score-display {
+            color: #00ffff;
+            font-size: 14px;
+            text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 40px #0088ff;
+            letter-spacing: 2px;
+        }
+
+        .high-score-display {
+            color: #ff00ff;
+            font-size: 14px;
+            text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 40px #ff0088;
+            letter-spacing: 2px;
+        }
+
+        #game-container {
+            position: relative;
+            border: 3px solid #ff00ff;
+            box-shadow: 0 0 15px #ff00ff, 0 0 30px #ff00ff44, inset 0 0 15px #ff00ff22;
+            border-radius: 4px;
+        }
+
+        canvas {
+            display: block;
+            background-color: #0d0d1a;
+        }
+
+        #game-footer {
+            margin-top: 12px;
+            color: #666;
+            font-size: 9px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        #game-footer span {
+            color: #00ff88;
+            text-shadow: 0 0 5px #00ff88;
+        }
+
+        .title-glow {
+            color: #ff00ff;
+            font-size: 10px;
+            text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+            margin-bottom: 15px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="title-glow">⚡ NEON SNAKE ⚡</div>
+    <div id="game-header">
+        <div class="score-display">SCORE: <span id="score-value">0</span></div>
+        <div class="high-score-display">HI: <span id="high-score-value">0</span></div>
+    </div>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="640" height="640"></canvas>
+    </div>
+    <div id="game-footer">
+        <span>ARROWS/WASD</span> MOVE &nbsp;|&nbsp; <span>SPACE</span> PAUSE &nbsp;|&nbsp; <span>ENTER</span> RESTART
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
